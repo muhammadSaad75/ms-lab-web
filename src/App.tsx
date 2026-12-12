@@ -11,6 +11,8 @@ const BlogPost = P(() => import('./pages/BlogPost'))
 const About = P(() => import('./pages/About'))
 const Contact = P(() => import('./pages/Contact'))
 const Legal = P(() => import('./pages/Legal'))
+const Privacy = P(() => import('./pages/Privacy'))
+const AppPrivacy = P(() => import('./pages/AppPrivacy'))
 const NotFound = P(() => import('./pages/NotFound'))
 export default function App() {
   return (
@@ -25,7 +27,8 @@ export default function App() {
         <Route path="blog/:slug" element={<BlogPost />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
-        <Route path="privacy" element={<Legal kind="privacy" />} />
+        <Route path="privacy" element={<Privacy />} />
+        <Route path="privacy/:slug" element={<AppPrivacy />} />
         <Route path="terms" element={<Legal kind="terms" />} />
         <Route path="*" element={<NotFound />} />
       </Route>

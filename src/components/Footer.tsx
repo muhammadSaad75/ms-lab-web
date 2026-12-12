@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { nav, site } from '../config/siteConfig'
 import { services } from '../data/services'
+import { privacyApps, privacyPath } from '../data/privacy'
 export default function Footer() {
-  const links = [...nav.map(([l, to]) => [l, to]), ['Privacy Policy', '/privacy/'], ['Terms of Service', '/terms/']]
+  const links = [...nav.map(([l, to]) => [l, to]), ['Privacy Policy', '/privacy/'], ...privacyApps.map(a => [`${a.name} Privacy`, privacyPath(a.slug)]), ['Terms of Service', '/terms/']]
   const social = Object.entries(site.social)
   return (
     <footer className="border-t border-line">

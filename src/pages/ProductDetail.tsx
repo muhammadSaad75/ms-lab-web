@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Check } from 'lucide-react'
 import { Button, Section } from '../components/ui'
 import { products } from '../data/products'
+import { privacyAppBySlug, privacyPath } from '../data/privacy'
 import NotFound from './NotFound'
 export default function ProductDetail() {
   const p = products.find(x => x.slug === useParams().slug)
@@ -18,6 +19,7 @@ export default function ProductDetail() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {p.appStore && <Button href={p.appStore}>App Store</Button>}{p.playStore && <Button href={p.playStore} variant="ghost">Google Play</Button>}
             {!p.appStore && !p.playStore && <Button to="/contact/" variant="ghost">Get notified</Button>}
+            {privacyAppBySlug(p.slug) && <Button to={privacyPath(p.slug)} variant="ghost">{p.name} Privacy Policy</Button>}
           </div>
         </div>
         <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-brand/20 to-brand2/10">

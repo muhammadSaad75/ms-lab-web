@@ -2,6 +2,7 @@ import { site } from './siteConfig'
 import { products } from '../data/products'
 import { services } from '../data/services'
 import { posts } from '../data/posts'
+import { privacyAppBySlug, privacyApps, privacyLastUpdated } from '../data/privacy'
 
 // Single source of truth for per-page SEO. Used by the client (useSeo) and by the build-time prerender.
 // URLs use a trailing slash because each page is emitted as <path>/index.html, which static hosts serve
@@ -16,7 +17,7 @@ const pages: Record<string, Omit<Meta, 'path'>> = {
   '/blog/': { crumb: 'Blog', title: 'Blog — App Development Guides & Insights | MS Labs', description: 'Practical articles on mobile app development, React Native, web apps, APIs and performance from the MS Labs team.' },
   '/about/': { crumb: 'About', title: 'About MS Labs — Product-First Technology Company', description: 'MS Labs is a product-first technology company building mobile apps, digital products and dependable software for real-world problems.' },
   '/contact/': { crumb: 'Contact', title: 'Contact MS Labs — Start Your Software Project', description: `Talk to MS Labs about your mobile app, web or backend project. WhatsApp or call ${site.phone}, or email ${site.email}.` },
-  '/privacy/': { crumb: 'Privacy Policy', title: 'Privacy Policy — MS Labs', description: 'How the MS Labs website handles your information, including messages sent through the contact form.' },
+  '/privacy/': { crumb: 'Privacy Policy', title: 'Privacy Policy — MS Labs', description: 'How MS Labs handles your information across this website and our apps, with a dedicated privacy disclosure for each app.', modified: privacyLastUpdated },
   '/terms/': { crumb: 'Terms of Service', title: 'Terms of Service — MS Labs', description: 'Terms that apply to using the MS Labs website and engaging MS Labs for software projects.' },
 }
 
@@ -47,11 +48,25 @@ export function metaFor(pathname: string): Meta {
     const ld: object[] = path === '/' ? [organization, website] : [breadcrumbs([[page.crumb!, path]])]
     return { ...page, path, jsonLd: ld, ...(path === '/blog/' && posts[0] ? { modified: posts[0].updated ?? posts[0].date } : {}) }
   }
-  const [, section, slug] = path.match(/^\/(products|services|blog)\/([^/]+)\/$/) ?? []
+  const [, section, slug] = path.match(/^\/(products|services|blog|privacy)\/([^/]+)\/$/) ?? []
   if (section === 'services') return serviceMeta(path, slug)
   if (section === 'blog') return postMeta(path, slug)
   if (section === 'products') return productMeta(path, slug)
+  if (section === 'privacy') return appPrivacyMeta(path, slug)
   return notFound
+}
+
+function appPrivacyMeta(path: string, slug: string): Meta {
+  const a = privacyAppBySlug(slug)
+  if (!a) return notFound
+  const description = `${a.name} by MS Labs: what the app collects, what stays on your device, what is sent to third-party services, advertising and analytics, retention, and how to delete your data.`
+  return {
+    path, title: `${a.name} Privacy Policy — MS Labs`, description, modified: privacyLastUpdated,
+    jsonLd: [
+      breadcrumbs([['Privacy Policy', '/privacy/'], [`${a.name} Privacy`, path]]),
+      { '@type': 'WebPage', name: `${a.name} Privacy Policy`, description, url: abs(path), inLanguage: 'en', dateModified: privacyLastUpdated, publisher: { '@id': `${site.url}/#org` }, isPartOf: { '@id': `${site.url}/#website` } },
+    ],
+  }
 }
 
 function serviceMeta(path: string, slug: string): Meta {
@@ -113,6 +128,7 @@ export const routes = [
   ...products.map(p => `/products/${p.slug}/`),
   ...services.map(s => `/services/${s.slug}/`),
   ...posts.map(p => `/blog/${p.slug}/`),
+  ...privacyApps.map(a => `/privacy/${a.slug}/`),
 ]
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
