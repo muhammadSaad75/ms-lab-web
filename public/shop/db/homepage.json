@@ -1,0 +1,18 @@
+[
+  {
+    "id": "homepage-1",
+    "announcementEnabled": true,
+    "heroTitle": "Your Style. Your Story.",
+    "heroSubtitle": "Premium clothing for men, women and kids — crafted in natural fabrics, delivered across Pakistan.",
+    "heroButtonText": "Shop Collections",
+    "heroButtonLink": "/shop/products/",
+    "sections": {
+      "featured": true,
+      "newArrivals": true,
+      "bestSellers": true,
+      "discounts": true,
+      "reviews": true,
+      "newsletter": true
+    }
+  }
+]

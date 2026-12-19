@@ -1,7 +1,31 @@
 @import "tailwindcss";
 @theme{--color-bg:#070a12;--color-card:#0e1320;--color-line:#1c2438;--color-brand:#6d7dff;--color-brand2:#22d3ee}
+/* Kapra Corner brand palette */
+@theme{
+  --color-forest:#263C32;
+  --color-cream:#F2EFE7;
+  --color-charcoal:#242424;
+  --color-sale:#C7473A;
+  --font-display:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
 html{scroll-behavior:smooth;background:#070a12;color:#cbd5e1}
-body{overflow-x:hidden;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+/* Kapra: light storefront surfaces (cream / charcoal / forest) */
+.shop{background-color:#F2EFE7;color:#242424}
+.shop-dark{background-color:#0B1210;color:#F2EFE7}
+.forest-text{color:#263C32}
+.forest-bg{background-color:#263C32}
+.cream-text{color:#F2EFE7}
+.charcoal-text{color:#242424}
+.shop .grad-text{background:linear-gradient(90deg,#263C32,#1F3028);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Marquee */
+@keyframes kapra-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.kapra-marquee-track{display:flex;width:max-content;animation:kapra-marquee 28s linear infinite}
+.kapra-marquee:hover .kapra-marquee-track{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){
+  .kapra-marquee-track{animation:none}
+  html{scroll-behavior:auto}
+}
 .grad-text{background:linear-gradient(90deg,#8b98ff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes drift{50%{transform:translate(30px,-20px)}}
 .blob{animation:drift 20s ease-in-out infinite}

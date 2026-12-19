@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c-1",
+    "name": "Aisha Rehman",
+    "phone": "+92 300 1234567",
+    "whatsapp": "+92 300 1234567",
+    "city": "Lahore",
+    "orders": 2,
+    "totalSpent": 16700,
+    "lastOrder": "2026-11-10T10:15:00Z"
+  },
+  {
+    "id": "c-2",
+    "name": "Farhan Ali",
+    "phone": "+92 321 9876543",
+    "whatsapp": null,
+    "city": "Karachi",
+    "orders": 1,
+    "totalSpent": 7950,
+    "lastOrder": "2026-11-14T16:40:00Z"
+  },
+  {
+    "id": "c-3",
+    "name": "Sara Malik",
+    "phone": "+92 333 4567890",
+    "whatsapp": "+92 333 4567890",
+    "city": "Islamabad",
+    "orders": 1,
+    "totalSpent": 7400,
+    "lastOrder": "2026-11-18T09:05:00Z"
+  }
+]

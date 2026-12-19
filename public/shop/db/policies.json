@@ -1,0 +1,30 @@
+[
+  {
+    "id": "pol-shipping",
+    "key": "shipping",
+    "title": "Shipping Policy",
+    "updatedAt": "2026-12-19T16:45:16.751Z",
+    "body": "<h2>Delivery</h2><p>Kapra Corner delivers within Pakistan. Orders are typically processed within 1–2 working days and delivered in 2–4 working days within major cities, with longer times possible for remote areas.</p><h2>Delivery charges</h2><p>Delivery is free on orders over Rs. 3,000; a standard fee of Rs. 150 applies below that threshold. Charges are shown at checkout.</p><h2>Cash on Delivery</h2><p>Cash on Delivery is available across Pakistan. You pay the courier when your order is delivered. If a parcel cannot be delivered, the courier will attempt to contact you.</p><h2>Tracking</h2><p>We share a delivery update via phone or WhatsApp once an order ships. Contact us with your order number for the latest status.</p><h2>Issues</h2><p>If a parcel is lost or damaged, contact us within a few days of delivery with your order number so we can assist.</p>"
+  },
+  {
+    "id": "pol-returns",
+    "key": "returns",
+    "title": "Return and Refund Policy",
+    "updatedAt": "2026-12-19T16:45:16.751Z",
+    "body": "<h2>Exchanges and returns</h2><p>Exchanges are available within 30 days of delivery for unworn items in original packaging. Refunds are considered per item and condition. Contact us with your order number to start a return.</p><h2>Faulty or damaged items</h2><p>Report faulty or damaged items within 7 days of delivery with photos. We will arrange a replacement or refund as appropriate.</p><h2>Non-returnable items</h2><p>Items that have been worn, washed or altered may not be eligible for exchange or refund unless faulty.</p><h2>Refund timing</h2><p>Refunds are processed once the return is received and checked. Timing depends on the payment method used.</p>"
+  },
+  {
+    "id": "pol-privacy",
+    "key": "privacy",
+    "title": "Privacy Policy",
+    "updatedAt": "2026-12-19T16:45:16.751Z",
+    "body": "<h2>Information we collect</h2><p>We collect the details you provide when placing an order, such as name, phone, city and delivery address.</p><h2>How we use it</h2><p>We use your information to process and deliver orders, confirm orders by phone or WhatsApp, and support customer service.</p><h2>Sharing</h2><p>We do not sell personal data. Limited data may be shared with delivery partners needed to fulfil your order.</p><h2>Retention</h2><p>Order data is retained as needed for records, tax and legal purposes.</p><h2>Contact</h2><p>For privacy questions, contact us through the store contact details.</p>"
+  },
+  {
+    "id": "pol-terms",
+    "key": "terms",
+    "title": "Terms and Conditions",
+    "updatedAt": "2026-12-19T16:45:16.751Z",
+    "body": "<h2>Using the shop</h2><p>Using this store means you agree to these terms. Products are described accurately, but colours and fit may vary slightly.</p><h2>Orders</h2><p>Orders are confirmed by phone or WhatsApp. Availability and pricing are subject to change until confirmation.</p><h2>Pricing</h2><p>Prices are in Pakistani Rupees (PKR). Delivery charges, if any, are shown at checkout.</p><h2>Purchases</h2><p>By purchasing you confirm you are responsible for the accuracy of your delivery details.</p><h2>Liability</h2><p>We are not liable for indirect losses. This policy is not legal advice; consult a professional for specific legal questions.</p>"
+  }
+]

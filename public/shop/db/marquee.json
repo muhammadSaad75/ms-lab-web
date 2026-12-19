@@ -1,0 +1,42 @@
+[
+  {
+    "id": "m-1",
+    "text": "BIG SALE: UP TO 50% OFF!",
+    "enabled": true,
+    "background": "#C7473A",
+    "color": "#FFFFFF",
+    "order": 1
+  },
+  {
+    "id": "m-2",
+    "text": "NEW COLLECTION AVAILABLE.",
+    "enabled": true,
+    "background": "#263C32",
+    "color": "#F2EFE7",
+    "order": 2
+  },
+  {
+    "id": "m-3",
+    "text": "SHOP YOUR FAVOURITE STYLES.",
+    "enabled": true,
+    "background": "#242424",
+    "color": "#FFFFFF",
+    "order": 3
+  },
+  {
+    "id": "m-4",
+    "text": "SPECIAL DISCOUNTS ON SELECTED PRODUCTS.",
+    "enabled": true,
+    "background": "#263C32",
+    "color": "#F2EFE7",
+    "order": 4
+  },
+  {
+    "id": "m-5",
+    "text": "CASH ON DELIVERY AVAILABLE.",
+    "enabled": true,
+    "background": "#F2EFE7",
+    "color": "#242424",
+    "order": 5
+  }
+]

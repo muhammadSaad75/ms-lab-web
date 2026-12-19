@@ -3,6 +3,9 @@ import { products } from '../data/products'
 import { services } from '../data/services'
 import { posts } from '../data/posts'
 import { privacyAppBySlug, privacyApps, privacyLastUpdated } from '../data/privacy'
+import { shopSeed } from '../data/shop/data'
+
+const shopProducts = shopSeed.products as { slug: string; name: string; description: string; status: string; originalPrice: number; salePrice: number | null; stock: number; category: string; subcategory: string | null; imageAlt?: string | null }[]
 
 // Single source of truth for per-page SEO. Used by the client (useSeo) and by the build-time prerender.
 // URLs use a trailing slash because each page is emitted as <path>/index.html, which static hosts serve
@@ -24,6 +27,86 @@ const pages: Record<string, Omit<Meta, 'path'>> = {
 const notFound: Meta = { path: null, title: 'Page not found — MS Labs', description: 'The page you are looking for does not exist.', noindex: true }
 
 const abs = (path: string) => site.url + path
+
+// Kapra Corner (independent storefront) SEO — shop JSON-LD uses the Kapra Corner organization,
+// never the parent MS Labs brand.
+const shopOrg = {
+  '@type': 'Organization', '@id': `${site.url}/shop/#org`, name: 'Kapra Corner',
+  url: `${site.url}/shop/`, logo: abs('/shop/images/swatch-forest.svg'), image: abs('/shop/images/swatch-forest.svg'),
+  slogan: 'YOUR STYLE. YOUR STORY.', email: site.email, telephone: site.phone,
+}
+const shopWebsite = { '@type': 'WebSite', '@id': `${site.url}/shop/#website`, name: 'Kapra Corner', url: `${site.url}/shop/`, publisher: { '@id': `${site.url}/shop/#org` }, inLanguage: 'en' }
+
+const SHOP_COLLECTIONS: Record<string, { eyebrow: string; title: string; description: string }> = {
+  men: { eyebrow: "Men's Collection", title: "Men's Collection — Kapra Corner", description: "Premium men's clothing online in Pakistan: heritage shirts, tees and blazers. Cash on Delivery available." },
+  women: { eyebrow: "Women's Collection", title: "Women's Collection — Kapra Corner", description: "Women's clothing online in Pakistan: linen kameez, tunics, kurtis and shawls. Cash on Delivery available." },
+  kids: { eyebrow: 'Kids Collection', title: 'Kids Collection — Kapra Corner', description: "Kids clothing online in Pakistan: denim jackets, hoodies, shirts and tees. Cash on Delivery available." },
+  'new-arrivals': { eyebrow: 'New Arrivals', title: 'New Arrivals — Kapra Corner', description: "The latest Kapra Corner additions — new clothing for men, women and kids. Cash on Delivery available." },
+  'best-sellers': { eyebrow: 'Best Sellers', title: 'Best Sellers — Kapra Corner', description: "Customers' favourite Kapra Corner styles — best-selling clothing for men, women and kids." },
+  sale: { eyebrow: 'Sale & Discounts', title: 'Sale & Discounts — Kapra Corner', description: 'Selected Kapra Corner products at special discounts. While stocks last.' },
+}
+
+const shopNoindex = (path: string): Meta => ({ path, title: 'Admin — Kapra Corner', description: 'Kapra Corner admin dashboard.', noindex: true })
+
+function shopMeta(path: string): Meta {
+  if (path === '/shop/') {
+    return {
+      path, title: 'Kapra Corner — Your Style. Your Story.', description: 'Premium clothing for men, women and kids in Pakistan. Shop new arrivals, bestsellers and sale — Cash on Delivery available.',
+      jsonLd: [shopOrg, shopWebsite, breadcrumbs([['Home', '/shop/']])],
+    }
+  }
+  if (path === '/shop/products/') {
+    return {
+      path, title: 'All Products — Kapra Corner', description: 'Browse all Kapra Corner clothing — men, women and kids. Shop with Cash on Delivery across Pakistan.',
+      jsonLd: [shopOrg, breadcrumbs([['Home', '/shop/'], ['All Products', '/shop/products/']])],
+    }
+  }
+  const pm = path.match(/^\/shop\/products\/([^/]+)\/$/)
+  if (pm) {
+    const p = shopProducts.find(x => x.slug === pm[1])
+    if (!p) return notFound
+    const live = p.status === 'active'
+    const sale = p.salePrice != null && p.salePrice < p.originalPrice
+    const discount = sale ? Math.round(((p.originalPrice - (p.salePrice as number)) / p.originalPrice) * 100) : 0
+    return {
+      path, type: 'website',
+      title: `${p.name} — Kapra Corner`,
+      description: `${p.description.slice(0, 150)}${sale ? ` Now Rs. ${p.salePrice} (was Rs. ${p.originalPrice}, ${discount}% off).` : ''}`,
+      noindex: !live,
+      jsonLd: [
+        breadcrumbs([['Home', '/shop/'], ['All Products', '/shop/products/'], [p.name, path]]),
+        ...(live ? [{
+          '@type': 'Product', name: p.name, description: p.description, url: abs(path),
+          image: abs(`/shop/images/${p.slug}.svg`),
+          brand: { '@type': 'Brand', name: 'Kapra Corner' },
+          offers: {
+            '@type': 'Offer', url: abs(path), priceCurrency: 'PKR',
+            price: String(p.salePrice ?? p.originalPrice),
+            priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'PKR', price: String(p.salePrice ?? p.originalPrice) },
+            availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            ...(sale ? { listPrice: String(p.originalPrice), priceValidUntil: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().slice(0, 10) } : {}),
+          },
+        }] : []),
+      ],
+    }
+  }
+  if (path === '/shop/cart/' || path === '/shop/checkout/' || path.startsWith('/shop/order-confirmation/')) return shopNoindex(path)
+  if (path.startsWith('/shop/admin/')) return shopNoindex(path)
+  if (path === '/shop/about/') return { path, title: 'About Us — Kapra Corner', description: 'About Kapra Corner: premium clothing for men, women and kids, your style your story.', jsonLd: [shopOrg, breadcrumbs([['Home', '/shop/'], ['About Us', '/shop/about/']])] }
+  if (path === '/shop/contact/') return { path, title: 'Contact Us — Kapra Corner', description: 'Contact Kapra Corner for orders, sizing or delivery help. Phone, email and WhatsApp available.', jsonLd: [shopOrg, breadcrumbs([['Home', '/shop/'], ['Contact Us', '/shop/contact/']])] }
+  if (path === '/shop/faqs/') return { path, title: 'FAQs — Kapra Corner', description: "FAQs about Kapra Corner shopping, delivery, sizes and returns — Cash on Delivery, exchanges and more.", jsonLd: [shopOrg, breadcrumbs([['Home', '/shop/'], ['FAQs', '/shop/faqs/']])] }
+  const legal = path.match(/^\/shop\/(shipping-policy|return-refund-policy|privacy-policy|terms-conditions)\/$/)
+  if (legal) {
+    const names: Record<string, string> = { 'shipping-policy': 'Shipping Policy', 'return-refund-policy': 'Return and Refund Policy', 'privacy-policy': 'Privacy Policy', 'terms-conditions': 'Terms and Conditions' }
+    return { path, title: `${names[legal[1]]} — Kapra Corner`, description: `${names[legal[1]]} for Kapra Corner orders and deliveries in Pakistan.`, jsonLd: [shopOrg, breadcrumbs([['Home', '/shop/'], [names[legal[1]], path]])] }
+  }
+  const cm = path.match(/^\/shop\/([a-z0-9-]+)\/$/)
+  if (cm && SHOP_COLLECTIONS[cm[1]]) {
+    const c = SHOP_COLLECTIONS[cm[1]]
+    return { path, title: c.title, description: c.description, jsonLd: [shopOrg, breadcrumbs([['Home', '/shop/'], [c.eyebrow, path]])] }
+  }
+  return notFound
+}
 
 const organization = {
   '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: `${site.url}/`, logo: abs('/favicon.svg'), image: abs('/og.png'),
@@ -48,6 +131,7 @@ export function metaFor(pathname: string): Meta {
     const ld: object[] = path === '/' ? [organization, website] : [breadcrumbs([[page.crumb!, path]])]
     return { ...page, path, jsonLd: ld, ...(path === '/blog/' && posts[0] ? { modified: posts[0].updated ?? posts[0].date } : {}) }
   }
+  if (path.startsWith('/shop/')) return shopMeta(path)
   const [, section, slug] = path.match(/^\/(products|services|blog|privacy)\/([^/]+)\/$/) ?? []
   if (section === 'services') return serviceMeta(path, slug)
   if (section === 'blog') return postMeta(path, slug)
@@ -129,6 +213,14 @@ export const routes = [
   ...services.map(s => `/services/${s.slug}/`),
   ...posts.map(p => `/blog/${p.slug}/`),
   ...privacyApps.map(a => `/privacy/${a.slug}/`),
+  '/shop/',
+  '/shop/products/',
+  ...shopProducts.map(p => `/shop/products/${p.slug}/`),
+  '/shop/men/', '/shop/women/', '/shop/kids/',
+  '/shop/new-arrivals/', '/shop/best-sellers/', '/shop/sale/',
+  '/shop/about/', '/shop/contact/', '/shop/faqs/',
+  '/shop/shipping-policy/', '/shop/return-refund-policy/', '/shop/privacy-policy/', '/shop/terms-conditions/',
+  '/shop/cart/', '/shop/checkout/', '/shop/admin/', '/shop/admin/login/',
 ]
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')

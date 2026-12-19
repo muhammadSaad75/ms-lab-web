@@ -1,0 +1,15 @@
+[
+  {
+    "id": "settings-1",
+    "siteName": "Kapra Corner",
+    "tagline": "YOUR STYLE. YOUR STORY.",
+    "currency": "PKR",
+    "deliveryCharge": 150,
+    "freeDeliveryThreshold": 3000,
+    "whatsappNumber": "+923497473897",
+    "email": "hello@mslabs.online",
+    "phone": "+92 349 7473897",
+    "address": "",
+    "lowStockThreshold": 10
+  }
+]

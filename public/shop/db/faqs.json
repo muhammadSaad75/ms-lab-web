@@ -1,0 +1,50 @@
+[
+  {
+    "id": "f-1",
+    "question": "Where can I buy affordable clothes online in Pakistan?",
+    "answer": "Kapra Corner offers affordable premium clothing online in Pakistan with transparent pricing, and Cash on Delivery is available across major cities. Browse our collections and order at your convenience.",
+    "category": "Shopping"
+  },
+  {
+    "id": "f-2",
+    "question": "Does Kapra Corner offer Cash on Delivery?",
+    "answer": "Yes. Cash on Delivery (COD) is available across Pakistan. You pay the courier when your order is delivered. Some remote areas may not be covered.",
+    "category": "Delivery"
+  },
+  {
+    "id": "f-3",
+    "question": "What sizes are available?",
+    "answer": "Sizes vary by product. Each product page lists the available sizes and colours. If a size is sold out, it is marked out of stock and can be found on the inventory page.",
+    "category": "Products"
+  },
+  {
+    "id": "f-4",
+    "question": "How long does delivery take?",
+    "answer": "Typically 2–4 working days within major Pakistani cities such as Karachi, Lahore and Islamabad. Remote areas may take longer. Delivery times are estimates and may vary.",
+    "category": "Delivery"
+  },
+  {
+    "id": "f-5",
+    "question": "Can I exchange a product?",
+    "answer": "Yes, exchanges are available within 30 days of delivery if the item is unworn and in its original packaging. Contact us with your order number to start an exchange.",
+    "category": "Returns"
+  },
+  {
+    "id": "f-6",
+    "question": "How do I track my order?",
+    "answer": "Once your order is confirmed, we will share a tracking or delivery update via phone or WhatsApp. Contact us with your order number for the latest status.",
+    "category": "Delivery"
+  },
+  {
+    "id": "f-7",
+    "question": "Are the sizes true to size?",
+    "answer": "Sizes follow standard sizing for each product. Please check the size guide and measurements on each product page, and contact us before ordering if you are unsure.",
+    "category": "Products"
+  },
+  {
+    "id": "f-8",
+    "question": "Do you ship to all of Pakistan?",
+    "answer": "We ship to major cities and most areas of Pakistan. Some remote locations may not be deliverable; contact us to check availability.",
+    "category": "Delivery"
+  }
+]

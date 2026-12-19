@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cat-men",
+    "name": "Men's Collection",
+    "slug": "men",
+    "description": "Premium shirting, tees and blazers for him, cut in breathable fabrics with a modern edge.",
+    "parent": null,
+    "image": null,
+    "seoTitle": "Men's Clothing Online Pakistan — Kapra Corner",
+    "seoDescription": "Buy premium men's clothing online in Pakistan. Shirts, tees and blazers in forest green, charcoal and cream. Cash on Delivery available.",
+    "status": "active",
+    "sortOrder": 1
+  },
+  {
+    "id": "cat-women",
+    "name": "Women's Collection",
+    "slug": "women",
+    "description": "Linen kameez, tunics, kurtis and shawls crafted for her, in soft natural fabrics and elegant cuts.",
+    "parent": null,
+    "image": null,
+    "seoTitle": "Women's Clothing Online Pakistan — Kapra Corner",
+    "seoDescription": "Shop women's clothing online in Pakistan — linen kameez, tunics, kurtis and shawls. Cash on Delivery available.",
+    "status": "active",
+    "sortOrder": 2
+  },
+  {
+    "id": "cat-kids",
+    "name": "Kids Collection",
+    "slug": "kids",
+    "description": "Comfortable, durable clothing for little ones — jackets, hoodies, shirts and tees made to play in.",
+    "parent": null,
+    "image": null,
+    "seoTitle": "Kids Clothing Online Pakistan — Kapra Corner",
+    "seoDescription": "Kids clothing online in Pakistan. Jackets, hoodies, shirts and tees for children. Cash on Delivery available.",
+    "status": "active",
+    "sortOrder": 3
+  }
+]

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="White fabric swatch">
+  <defs>
+    <pattern id="tex" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.4" fill="#242424" opacity="0.10"/>
+      <circle cx="21" cy="19" r="1" fill="#FFFFFF" opacity="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="#FFFFFF"/>
+  <rect width="1200" height="900" fill="url(#tex)"/>
+  <circle cx="880" cy="180" r="260" fill="#263C32" opacity="0.05"/>
+  <circle cx="300" cy="740" r="220" fill="#C7473A" opacity="0.06"/>
+  <text x="80" y="800" fill="#242424" font-family="Georgia, serif" font-size="42" letter-spacing="3" opacity="0.85">KAPRA CORNER</text>
+  <text x="80" y="860" fill="#242424" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="8" opacity="0.6">WHITE · PREMIUM FABRIC</text>
+</svg>

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "promo-1",
+    "title": "Summer Sale",
+    "code": "SUMMER50",
+    "type": "percent",
+    "value": 50,
+    "startsAt": null,
+    "endsAt": null,
+    "status": "active"
+  },
+  {
+    "id": "promo-2",
+    "title": "Welcome Discount",
+    "code": "WELCOME500",
+    "type": "fixed",
+    "value": 500,
+    "startsAt": null,
+    "endsAt": null,
+    "status": "active"
+  }
+]
