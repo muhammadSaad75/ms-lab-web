@@ -91,24 +91,30 @@ export const shopData = {
     if (isSSR) {
       return paginate(seedOf(collection) as T[], opts)
     }
-    let raw: unknown[]
+    const query = new URLSearchParams(opts as Record<string, string>).toString()
     if (isDev) {
-      raw = (await fetchJson(`${API_BASE}/${collection}?${new URLSearchParams(opts as Record<string, string>).toString()}`)) as unknown[]
-    } else {
-      try {
-        raw = (await fetchJson(`${DB_BASE}/${collection}.json`)) as unknown[]
-      } catch {
-        raw = seedOf(collection) as unknown[]
+      const res = (await fetchJson(`${API_BASE}/${collection}?${query}`)) as { data?: T[]; total?: number; page?: number; limit?: number; totalPages?: number } | T[]
+      if (Array.isArray(res)) return paginate(res, opts)
+      return {
+        data: res.data ?? [],
+        total: res.total ?? res.data?.length ?? 0,
+        page: res.page ?? 1,
+        limit: res.limit ?? opts.limit ?? 50,
+        totalPages: res.totalPages ?? 1,
       }
     }
-    let items = raw as T[]
-    // Apply search/category/status filters server-side in dev; client-side otherwise.
-    if (!isDev) items = applyFilters(items, opts)
-    return paginate(items, opts)
+    try {
+      const res = (await fetchJson(`${API_BASE}/${collection}?${query}`)) as { data?: T[] } | T[]
+      const items = (Array.isArray(res) ? res : res.data ?? []) as T[]
+      return paginate(applyFilters(items, opts), opts)
+    } catch {
+      const staticData = (await fetchJson(`${DB_BASE}/${collection}.json`)) as T[]
+      return paginate(applyFilters(staticData, opts), opts)
+    }
   },
 
   async get<T extends object>(collection: DbCollection, id: string): Promise<T | null> {
-    const page = await this.list<T>(collection, { limit: 1 })
+    const page = await this.list<T>(collection, { limit: 1000 })
     return page.data.find((i) => (i as { id?: string }).id === id) ?? null
   },
 
@@ -121,7 +127,15 @@ export const shopData = {
       })
       return created as T
     }
-    throw new AdminWriteError(collection)
+    try {
+      return (await fetchJson(`${API_BASE}/${collection}`, {
+        method: 'POST',
+        body: JSON.stringify(input),
+      })) as T
+    } catch (err) {
+      if (err instanceof TypeError || (err instanceof Error && err.message.startsWith('Shop API 404'))) throw new AdminWriteError(collection)
+      throw err
+    }
   },
 
   async update<T extends object>(collection: DbCollection, id: string, patch: Partial<T>): Promise<T | null> {
@@ -133,7 +147,15 @@ export const shopData = {
       })
       return (updated as T | null) ?? null
     }
-    throw new AdminWriteError(collection)
+    try {
+      return (await fetchJson(`${API_BASE}/${collection}/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(patch),
+      })) as T | null
+    } catch (err) {
+      if (err instanceof TypeError || (err instanceof Error && err.message.startsWith('Shop API 404'))) throw new AdminWriteError(collection)
+      throw err
+    }
   },
 
   async remove(collection: DbCollection, id: string): Promise<boolean> {
@@ -142,7 +164,13 @@ export const shopData = {
       const ok = await fetchJson(`${API_BASE}/${collection}/${id}`, { method: 'DELETE' })
       return Boolean(ok)
     }
-    throw new AdminWriteError(collection)
+    try {
+      await fetchJson(`${API_BASE}/${collection}/${id}`, { method: 'DELETE' })
+      return true
+    } catch (err) {
+      if (err instanceof TypeError || (err instanceof Error && err.message.startsWith('Shop API 404'))) throw new AdminWriteError(collection)
+      throw err
+    }
   },
 
   async stats(): Promise<{ products: number; orders: number; customers: number; lowStock: number; pendingOrders: number }> {
