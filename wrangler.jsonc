@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developers.cloudflare.com/pages/support/configuration/wrangler.json",
+  "name": "ms-lab-web",
+  "compatibility_date": "2026-12-19",
+  "pages_build_output_dir": "dist",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ms-lab-shop",
+      "database_id": "37ecbb8e-d6ad-4fec-9f11-3ad25e10829c"
+    }
+  ]
+}

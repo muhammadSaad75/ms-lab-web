@@ -1,13 +1,19 @@
 // Turns the client build into static HTML: one file per route, a real 404.html, and sitemap.xml.
 // Runs after `vite build` (client -> dist) and `vite build --ssr` (server entry -> dist-ssr).
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const ssr = join(root, 'dist-ssr')
-const { render, headTags, metaFor, routes, site } = await import(pathToFileURL(join(ssr, 'entry-server.js')).href)
+
+// Vite may emit the SSR entry as a hashed asset (dist-ssr/assets/entry-server-<hash>.js)
+// instead of a plain entry-server.js. Resolve whichever exists instead of assuming one path.
+const ssrEntries = await readdir(ssr, { recursive: true })
+const ssrEntry = ssrEntries.find((entry) => entry === 'entry-server.js' || /(^|\/)entry-server-[^/]+\.js$/.test(entry))
+if (!ssrEntry) throw new Error(`SSR entry not found in ${ssr}`)
+const { render, headTags, metaFor, routes, site } = await import(pathToFileURL(join(ssr, ssrEntry)).href)
 
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 if (!template.includes('<!--seo-->') || !template.includes('<div id="root"></div>')) throw new Error('index.html is missing the <!--seo--> or #root placeholder')
