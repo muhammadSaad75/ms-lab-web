@@ -59,7 +59,7 @@ export default function App() {
         <Route path="privacy" element={<Privacy />} />
         <Route path="privacy/:slug" element={<AppPrivacy />} />
         <Route path="terms" element={<Legal kind="terms" />} />
-        <Route path="shop/*" element={<ShopLayout />}>
+        <Route path="shop" element={<ShopLayout />}>
           <Route index element={<ShopHome />} />
           <Route path="products" element={<ShopProducts />} />
           <Route path="products/:slug" element={<ShopProductDetail />} />

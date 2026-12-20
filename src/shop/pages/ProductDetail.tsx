@@ -11,7 +11,7 @@ import NotFound from '../../pages/NotFound'
 
 export default function ProductDetail() {
   const { slug } = useParams()
-  const { product, loading } = useShopProduct(slug)
+  const { product, loading, error } = useShopProduct(slug)
   const [size, setSize] = useState<string | null>(null)
   const [colour, setColour] = useState<string | null>(null)
   const [qty, setQty] = useState(1)
@@ -25,6 +25,15 @@ export default function ProductDetail() {
         <div className="flex items-center justify-center py-20">
           <div className="animate-pulse rounded-full bg-[#D8D2C4] h-12 w-12" aria-hidden />
         </div>
+      </ShopSection>
+    )
+  }
+
+  if (error) {
+    return (
+      <ShopSection className="pt-10 text-center py-20">
+        <p className="text-sm text-slate-500">Unable to load product.</p>
+        <button onClick={() => window.location.reload()} className="mt-3 rounded bg-forest px-4 py-2 text-sm text-cream">Reload</button>
       </ShopSection>
     )
   }

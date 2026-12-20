@@ -30,9 +30,10 @@ for (const url of routes) {
   await writeFile(file, await page(url))
   console.log('prerendered', url)
 }
-// Static hosts serve this with a real 404 status for unknown URLs; the app then hydrates the NotFound page
-await writeFile(join(dist, '404.html'), await page('/404/'))
-console.log('prerendered 404.html')
+// Serve the bare app shell as 404.html so Cloudflare Pages falls back to
+// React Router for unmatched routes (e.g. dynamically created products).
+await writeFile(join(dist, '404.html'), template.replace('<!--seo-->', '').replace('<div id="root"></div>', '<div id="root"></div>'))
+console.log('prerendered 404.html (SPA shell fallback)')
 
 const today = new Date().toISOString().slice(0, 10)
 const urls = routes.map(metaFor).filter(m => m.path && !m.noindex)

@@ -22,32 +22,48 @@ export function useShopCollection<T extends object>(collection: string, opts?: {
   return { data, loading }
 }
 
-export function useShopProduct(slug: string | undefined): { product: ProductView | null; loading: boolean } {
+// Safely convert a Product to ProductView, returning null if the data is malformed
+function safeProductView(p: Product): ProductView | null {
+  try {
+    return productView(p)
+  } catch {
+    return null
+  }
+}
+
+export function useShopProduct(slug: string | undefined): { product: ProductView | null; loading: boolean; error: Error | null } {
   const seedProduct = slug ? (shopSeed.products as Product[]).find(p => p.slug === slug) : undefined
-  const [product, setProduct] = useState<ProductView | null>(seedProduct ? productView(seedProduct) : null)
+  const [product, setProduct] = useState<ProductView | null>(seedProduct ? safeProductView(seedProduct) : null)
   const [loading, setLoading] = useState(!!slug && !seedProduct)
+  const [error, setError] = useState<Error | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    if (!slug) { setProduct(null); setLoading(false); return }
+    if (!slug) { setProduct(null); setLoading(false); setError(null); return }
 
     // Reset to seed for the new slug (handles client-side navigation between products)
     const newSeed = (shopSeed.products as Product[]).find(p => p.slug === slug)
-    setProduct(newSeed ? productView(newSeed) : null)
+    setProduct(newSeed ? safeProductView(newSeed) : null)
     setLoading(!!slug && !newSeed)
+    setError(null)
 
     shopData.list<Product>('products', { limit: 1000 })
       .then(r => {
         if (!cancelled) {
           const p = r.data.find(x => x.slug === slug)
-          setProduct(p ? productView(p) : null)
+          setProduct(p ? safeProductView(p) : null)
           setLoading(false)
         }
       })
-      .catch(() => setLoading(false))
+      .catch(err => {
+        if (!cancelled) {
+          setError(err instanceof Error ? err : new Error(String(err)))
+          setLoading(false)
+        }
+      })
 
     return () => { cancelled = true }
   }, [slug])
 
-  return { product, loading }
+  return { product, loading, error }
 }
