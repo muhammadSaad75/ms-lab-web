@@ -22,16 +22,32 @@ export function useShopCollection<T extends object>(collection: string, opts?: {
   return { data, loading }
 }
 
-export function useShopProduct(slug: string | undefined): ProductView | null {
+export function useShopProduct(slug: string | undefined): { product: ProductView | null; loading: boolean } {
   const seedProduct = slug ? (shopSeed.products as Product[]).find(p => p.slug === slug) : undefined
   const [product, setProduct] = useState<ProductView | null>(seedProduct ? productView(seedProduct) : null)
+  const [loading, setLoading] = useState(!!slug && !seedProduct)
+
   useEffect(() => {
     let cancelled = false
-    if (!slug) return
+    if (!slug) { setProduct(null); setLoading(false); return }
+
+    // Reset to seed for the new slug (handles client-side navigation between products)
+    const newSeed = (shopSeed.products as Product[]).find(p => p.slug === slug)
+    setProduct(newSeed ? productView(newSeed) : null)
+    setLoading(!!slug && !newSeed)
+
     shopData.list<Product>('products', { limit: 1000 })
-      .then(r => { if (!cancelled) { const p = r.data.find(x => x.slug === slug); setProduct(p ? productView(p) : null) } })
-      .catch(() => {})
+      .then(r => {
+        if (!cancelled) {
+          const p = r.data.find(x => x.slug === slug)
+          setProduct(p ? productView(p) : null)
+          setLoading(false)
+        }
+      })
+      .catch(() => setLoading(false))
+
     return () => { cancelled = true }
   }, [slug])
-  return product
+
+  return { product, loading }
 }

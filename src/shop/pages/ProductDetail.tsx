@@ -1,5 +1,5 @@
 // Kapra Corner — Product Details page.
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ShoppingBag, Check, Minus, Plus, Truck, RotateCcw, MessageCircle } from 'lucide-react'
 import { ShopSection, Breadcrumbs, StarRating } from '../../shop/ui'
@@ -11,14 +11,29 @@ import NotFound from '../../pages/NotFound'
 
 export default function ProductDetail() {
   const { slug } = useParams()
-  const product = useShopProduct(slug)
+  const { product, loading } = useShopProduct(slug)
   const [size, setSize] = useState<string | null>(null)
   const [colour, setColour] = useState<string | null>(null)
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
   const { add } = useCart()
 
+  if (!slug) return <NotFound />
+  if (loading) {
+    return (
+      <ShopSection className="pt-10">
+        <div className="flex items-center justify-center py-20">
+          <div className="animate-pulse rounded-full bg-[#D8D2C4] h-12 w-12" aria-hidden />
+        </div>
+      </ShopSection>
+    )
+  }
+
   if (!product) return <NotFound />
+
+  useEffect(() => {
+    document.title = `${product.name} — Kapra Corner`
+  }, [product])
 
   const inStock = product.stock > 0 && product.status === 'active'
   const canAdd = inStock && qty > 0 && (!size || product.sizes.includes(size)) && (!colour || product.colours.includes(colour))
