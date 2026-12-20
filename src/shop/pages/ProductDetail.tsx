@@ -36,7 +36,10 @@ export default function ProductDetail() {
   }, [product])
 
   const inStock = product.stock > 0 && product.status === 'active'
-  const canAdd = inStock && qty > 0 && (!size || product.sizes.includes(size)) && (!colour || product.colours.includes(colour))
+  const images: string[] = Array.isArray(product.images) ? product.images : []
+  const sizes: string[] = Array.isArray(product.sizes) ? product.sizes : []
+  const colours: string[] = Array.isArray(product.colours) ? product.colours : []
+  const canAdd = inStock && qty > 0 && (!size || sizes.includes(size)) && (!colour || colours.includes(colour))
 
   function handleAdd() {
     if (!product) return
@@ -52,9 +55,9 @@ export default function ProductDetail() {
       <div className="grid gap-10 lg:grid-cols-2">
         <div className="overflow-hidden rounded-2xl border border-[#D8D2C4] bg-white">
           <ProductImage src={product.mainImage} alt={product.imageAlt || product.name} className="aspect-[4/5]" />
-          {product.images.length > 1 && (
+          {images.length > 1 && (
             <div className="flex gap-2 border-t border-[#D8D2C4] p-3">
-              {product.images.map(img => (
+              {images.map(img => (
                 <div key={img} className="h-16 w-16 overflow-hidden rounded-lg border border-[#D8D2C4] bg-[#EDEAE0]">
                   <ProductImage src={img} alt={product.name} className="h-full w-full" />
                 </div>
@@ -76,7 +79,7 @@ export default function ProductDetail() {
           <div className="mt-6">
             <p className="text-sm font-semibold text-charcoal">Size</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              {product.sizes.map(s => (
+              {sizes.map(s => (
                 <button key={s} type="button" onClick={() => setSize(s)} aria-pressed={size === s} className={`min-h-11 min-w-12 rounded-full border text-sm ${size === s ? 'border-forest bg-forest text-cream' : 'border-[#D8D2C4] bg-white text-charcoal hover:border-forest'}`}>{s}</button>
               ))}
             </div>
@@ -84,7 +87,7 @@ export default function ProductDetail() {
           <div className="mt-4">
             <p className="text-sm font-semibold text-charcoal">Colour</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              {product.colours.map(c => (
+              {colours.map(c => (
                 <button key={c} type="button" onClick={() => setColour(c)} aria-pressed={colour === c} className={`rounded-full border px-4 py-2 text-sm ${colour === c ? 'border-forest bg-forest text-cream' : 'border-[#D8D2C4] bg-white text-charcoal hover:border-forest'}`}>{c}</button>
               ))}
             </div>
@@ -118,8 +121,8 @@ export default function ProductDetail() {
             <Spec label="Category" value={product.category} />
             <Spec label="Subcategory" value={product.subcategory ?? '—'} />
             <Spec label="Brand" value={product.brand} />
-            <Spec label="Sizes" value={product.sizes.join(', ')} />
-            <Spec label="Colours" value={product.colours.join(', ')} />
+            <Spec label="Sizes" value={sizes.join(', ')} />
+            <Spec label="Colours" value={colours.join(', ')} />
             <Spec label="Stock" value={`${product.stock} available`} />
           </dl>
         </div>
