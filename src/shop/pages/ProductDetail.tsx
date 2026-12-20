@@ -1,7 +1,7 @@
 // Kapra Corner — Product Details page.
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ShoppingBag, Check, Minus, Plus, Truck, RotateCcw, MessageCircle } from 'lucide-react'
+import { ShoppingBag, Check, Minus, Plus, Truck, RotateCcw, MessageCircle, Send } from 'lucide-react'
 import { ShopSection, Breadcrumbs, StarRating } from '../../shop/ui'
 import { ProductImage } from '../../components/shop/ProductImage'
 import { Price } from '../../components/shop/Price'
@@ -58,6 +58,17 @@ export default function ProductDetail() {
     setTimeout(() => setAdded(false), 1800)
   }
 
+  function handleWhatsApp() {
+    const phone = '923497473897'
+    const sale = product!.salePrice != null && product!.salePrice < product!.originalPrice
+    const price = sale ? product!.salePrice : product!.originalPrice
+    const sizePart = size ? ` Size: ${size}` : ''
+    const colourPart = colour ? ` Colour: ${colour}` : ''
+    const text = `Hi! I'm interested in *${product!.name}* from Kapra Corner.${sizePart}${colourPart} Quantity: ${qty} — Rs. ${price!.toLocaleString()}. Can you share more details?`
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+    window.open(url, '_blank')
+  }
+
   return (
     <ShopSection className="pt-10">
       <Breadcrumbs trail={[['Home', '/shop/'], ['Products', '/shop/products/'], [product.name, `/shop/products/${product.slug}/`]]} />
@@ -110,6 +121,9 @@ export default function ProductDetail() {
             </div>
             <button type="button" onClick={handleAdd} disabled={!canAdd} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-6 text-sm font-medium text-cream transition hover:bg-sale disabled:cursor-not-allowed disabled:opacity-40">
               {added ? <><Check className="h-4 w-4" aria-hidden /> Added</> : <><ShoppingBag className="h-4 w-4" aria-hidden /> Add to cart</>}
+            </button>
+            <button type="button" onClick={handleWhatsApp} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-medium text-white transition hover:bg-[#1eb756]">
+              <Send className="h-4 w-4" aria-hidden /> WhatsApp
             </button>
           </div>
 

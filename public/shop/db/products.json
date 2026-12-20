@@ -643,5 +643,38 @@
     "imageAlt": "Kids' charcoal sweatshirt by Kapra Corner",
     "createdAt": "2026-12-19T16:45:16.751Z",
     "updatedAt": "2026-12-19T16:45:16.751Z"
+  },
+  {
+    "id": "ec920846-5d16-4a7f-bed5-8673d57d99a2",
+    "sku": "KC-E2E-001",
+    "name": "E2E Test Product",
+    "slug": "e2e-test-product",
+    "description": "An e2e test product.",
+    "shortDescription": "e2e test short desc.",
+    "images": [
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+    ],
+    "mainImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+    "category": "Men's Collection",
+    "subcategory": "Tees",
+    "brand": "Kapra Corner",
+    "originalPrice": 2500,
+    "salePrice": null,
+    "sizes": [
+      "M",
+      "L"
+    ],
+    "colours": [
+      "Forest Green"
+    ],
+    "stock": 10,
+    "status": "active",
+    "featured": false,
+    "newArrival": false,
+    "seoTitle": null,
+    "seoDescription": null,
+    "imageAlt": null,
+    "createdAt": "2026-12-20T04:46:51.132Z",
+    "updatedAt": "2026-12-20T04:46:51.132Z"
   }
 ]
