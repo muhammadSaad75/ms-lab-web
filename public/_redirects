@@ -1,0 +1,6 @@
+# Cloudflare Pages — SPA fallback for React Router
+# Preserve API routes, serve index.html for everything else
+
+/api/shop*   /api/shop/:splat   200
+/api/ai*     /api/ai/:splat     200
+/*           /index.html        200

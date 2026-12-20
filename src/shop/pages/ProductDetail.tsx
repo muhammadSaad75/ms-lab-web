@@ -4,12 +4,9 @@ import { Link, useParams } from 'react-router-dom'
 import { ShoppingBag, Check, Minus, Plus, Truck, RotateCcw, MessageCircle } from 'lucide-react'
 import { ShopSection, Breadcrumbs, StarRating } from '../../shop/ui'
 import { ProductImage } from '../../components/shop/ProductImage'
-import { AIColorChanger } from '../../components/shop/AIColorChanger'
-import { ImageUpload } from '../../components/shop/ImageUpload'
 import { Price } from '../../components/shop/Price'
 import { useCart } from '../../components/shop/cart-store'
 import { useShopProduct } from '../useShopCollection'
-import { shopData } from '../../lib/shopData'
 import NotFound from '../../pages/NotFound'
 
 export default function ProductDetail() {
@@ -19,7 +16,6 @@ export default function ProductDetail() {
   const [colour, setColour] = useState<string | null>(null)
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
-  const [uploadingImage, setUploadingImage] = useState(false)
   const { add } = useCart()
 
   if (!product) return <NotFound />
@@ -33,20 +29,6 @@ export default function ProductDetail() {
     add(product, qty, size, colour)
     setAdded(true)
     setTimeout(() => setAdded(false), 1800)
-  }
-
-  async function handleImageUpload(dataUrl: string) {
-    if (!product) return
-    setUploadingImage(true)
-    try {
-      await shopData.update('products', product.id, {
-        images: [...product.images, dataUrl],
-        updatedAt: new Date().toISOString(),
-      })
-      setUploadingImage(false)
-    } catch {
-      setUploadingImage(false)
-    }
   }
 
   return (
@@ -110,14 +92,6 @@ export default function ProductDetail() {
             <li className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-forest" aria-hidden />WhatsApp support for help and order updates</li>
           </ul>
         </div>
-      </div>
-
-      <div className="mt-12">
-        <AIColorChanger productImage={`/shop/images/${product.mainImage}.svg`} />
-      </div>
-
-      <div className="mt-12">
-        <ImageUpload productId={product.id} onImageAdded={handleImageUpload} />
       </div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-3">

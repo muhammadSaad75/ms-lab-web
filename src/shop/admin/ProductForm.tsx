@@ -4,7 +4,6 @@ import { Link, useParams, useNavigate } from 'react-router-dom'
 import { PageTitle, inputCls, labelCls, Empty } from './admin-ui'
 import { shopData, AdminWriteError } from '../../lib/shopData'
 import { computeDiscount, computeSavings, slugify, type Product, type ProductStatus } from '../../data/shop/types'
-import { AIColorChanger } from '../../components/shop/AIColorChanger'
 import { ImageUpload } from '../../components/shop/ImageUpload'
 
 type FormState = {
@@ -24,7 +23,6 @@ export default function ProductForm() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
-  const [aiVariants, setAiVariants] = useState<{ hex: string; url: string }[]>([])
   const [uploadingImage, setUploadingImage] = useState(false)
 
   useEffect(() => {
@@ -102,29 +100,6 @@ export default function ProductForm() {
     }
   }
 
-  function addAiVariant(hex: string, url: string) {
-    setAiVariants(prev => {
-      if (prev.some(v => v.hex === hex)) return prev
-      const next = [...prev, { hex, url }]
-      const images = form.images ? [...form.images.split(',').map(s => s.trim()).filter(Boolean), url] : [url]
-      const colours = form.colours ? [...form.colours.split(',').map(s => s.trim()).filter(Boolean), hex] : [hex]
-      setForm(f => ({ ...f, images: images.join(', '), colours: colours.join(', ') }))
-      return next
-    })
-  }
-
-  function removeAiVariant(hex: string) {
-    setAiVariants(prev => prev.filter(v => v.hex !== hex))
-    const images = form.images.split(',').map(s => s.trim()).filter(Boolean).filter(u => u !== prevVariantUrl(hex))
-    const colours = form.colours.split(',').map(s => s.trim()).filter(Boolean).filter(c => c !== hex)
-    setForm(f => ({ ...f, images: images.join(', '), colours: colours.join(', ') }))
-  }
-
-  function prevVariantUrl(hex: string) {
-    const v = aiVariants.find(x => x.hex === hex)
-    return v ? v.url : ''
-  }
-
   async function handleImageUpload(dataUrl: string) {
     setUploadingImage(true)
     const images = form.images ? [...form.images.split(',').map(s => s.trim()).filter(Boolean), dataUrl] : [dataUrl]
@@ -154,26 +129,6 @@ export default function ProductForm() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div><label htmlFor="f-images" className={labelCls}>Image URLs (comma-separated)</label><input id="f-images" value={form.images} onChange={e => set('images', e.target.value)} placeholder="/shop/images/swatch-forest.svg, /shop/images/swatch-cream.svg" className={inputCls} /></div>
           <div><label htmlFor="f-main" className={labelCls}>Main image URL</label><input id="f-main" value={form.mainImage} onChange={e => set('mainImage', e.target.value)} placeholder="/shop/images/swatch-forest.svg" className={inputCls} /></div>
-        </div>
-
-        <div className="rounded-xl border border-[#D8D2C4] bg-[#F9F8F4] p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-charcoal uppercase tracking-wider">AI Colour Variations</h3>
-            <span className="text-[10px] font-semibold text-sale bg-sale/10 px-2 py-1 rounded">{aiVariants.length} generated</span>
-          </div>
-          <AIColorChanger productImage={form.mainImage || undefined} onColorChange={addAiVariant} className="mb-4" />
-          {aiVariants.length > 0 && (
-            <div className="flex flex-wrap gap-3">
-              {aiVariants.map(v => (
-                <div key={v.hex} className="flex items-center gap-2 rounded-lg border border-[#D8D2C4] bg-white px-3 py-2">
-                  <img src={v.url} alt={`${v.hex} variant`} className="h-12 w-12 rounded object-cover" />
-                  <span className="text-xs font-medium text-charcoal truncate max-w-[80px]">{v.hex}</span>
-                  <button type="button" onClick={() => removeAiVariant(v.hex)} className="h-6 w-6 rounded-full border border-sale text-sale hover:bg-sale hover:text-white transition" aria-label={`Remove ${v.hex}`}>×</button>
-                </div>
-              ))}
-              <p className="mt-3 text-xs text-slate-500">Generated colour variants are added to the product's image URLs and colours list.</p>
-            </div>
-          )}
         </div>
 
         <ImageUpload productId={id || undefined} onImageAdded={handleImageUpload} />
