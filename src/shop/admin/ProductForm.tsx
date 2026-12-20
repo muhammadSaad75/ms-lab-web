@@ -5,6 +5,7 @@ import { PageTitle, inputCls, labelCls, Empty } from './admin-ui'
 import { shopData, AdminWriteError } from '../../lib/shopData'
 import { computeDiscount, computeSavings, slugify, type Product, type ProductStatus } from '../../data/shop/types'
 import { AIColorChanger } from '../../components/shop/AIColorChanger'
+import { ImageUpload } from '../../components/shop/ImageUpload'
 
 type FormState = {
   sku: string; name: string; slug: string; description: string; shortDescription: string
@@ -24,6 +25,7 @@ export default function ProductForm() {
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
   const [aiVariants, setAiVariants] = useState<{ hex: string; url: string }[]>([])
+  const [uploadingImage, setUploadingImage] = useState(false)
 
   useEffect(() => {
     if (!id) return
@@ -123,6 +125,13 @@ export default function ProductForm() {
     return v ? v.url : ''
   }
 
+  async function handleImageUpload(dataUrl: string) {
+    setUploadingImage(true)
+    const images = form.images ? [...form.images.split(',').map(s => s.trim()).filter(Boolean), dataUrl] : [dataUrl]
+    setForm(f => ({ ...f, images: images.join(', ') }))
+    setUploadingImage(false)
+  }
+
   if (loading) return <p className="text-sm text-slate-500">Loading…</p>
 
   return (
@@ -166,6 +175,8 @@ export default function ProductForm() {
             </div>
           )}
         </div>
+
+        <ImageUpload productId={id || undefined} onImageAdded={handleImageUpload} />
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div><label htmlFor="f-orig" className={labelCls}>Original price (Rs.) *</label><input id="f-orig" inputMode="decimal" value={form.originalPrice} onChange={e => set('originalPrice', e.target.value)} className={inputCls} />{errors.originalPrice && <p className="mt-1 text-xs text-sale">{errors.originalPrice}</p>}</div>
