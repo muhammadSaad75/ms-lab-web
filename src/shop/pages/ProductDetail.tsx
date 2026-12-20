@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ShoppingBag, Check, Minus, Plus, Truck, RotateCcw, MessageCircle } from 'lucide-react'
 import { ShopSection, Breadcrumbs, StarRating } from '../../shop/ui'
 import { ProductImage } from '../../components/shop/ProductImage'
+import { AIColorChanger } from '../../components/shop/AIColorChanger'
 import { Price } from '../../components/shop/Price'
 import { useCart } from '../../components/shop/cart-store'
 import { useShopProduct } from '../useShopCollection'
@@ -92,6 +93,10 @@ export default function ProductDetail() {
             <li className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-forest" aria-hidden />WhatsApp support for help and order updates</li>
           </ul>
         </div>
+      </div>
+
+      <div className="mt-12">
+        <AIColorChanger productImage={`/shop/images/${product.mainImage}.svg`} />
       </div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-3">

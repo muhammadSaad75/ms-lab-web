@@ -1,0 +1,4 @@
+# Cloudflare Pages local development variables
+# Copy this to .dev.vars and fill in your values
+# GARMO_API_KEY: Get your API key from https://garmo.studio
+GARMO_API_KEY=your-garmo-api-key-here
