@@ -17,7 +17,7 @@ export function ProductImage({ src, alt, className = '' }: { src?: string | null
   }
   return (
     <img
-      src={src.startsWith('/') ? src : swatchUrl(src)}
+      src={src.startsWith('data:') ? src : src.startsWith('/') ? src : swatchUrl(src)}
       alt={alt}
       loading="lazy"
       decoding="async"
