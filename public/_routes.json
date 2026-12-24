@@ -1,5 +1,5 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/assets/*", "/shop/images/*", "/shop/db/*", "/api/*", "/favicon.svg", "/robots.txt", "/sitemap.xml", "/og.png", "/CNAME", "/.htaccess"]
+  "exclude": ["/assets/*", "/shop/images/*", "/shop/db/*", "/api/*", "/favicon.svg", "/robots.txt", "/sitemap.xml", "/og.png", "/CNAME", "/.htaccess", "/app-ads.txt"]
 }
