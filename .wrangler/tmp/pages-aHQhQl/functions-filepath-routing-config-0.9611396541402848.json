@@ -1,0 +1,21 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/shop/:path*",
+      "mountPath": "/api/shop",
+      "method": "",
+      "module": [
+        "api/shop/[[path]].js:onRequest"
+      ]
+    },
+    {
+      "routePath": "/lib/shop-api",
+      "mountPath": "/lib",
+      "method": "",
+      "module": [
+        "lib/shop-api.js:onRequest"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}
