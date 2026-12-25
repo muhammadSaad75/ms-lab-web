@@ -235,7 +235,7 @@ export const privacyApps: AppPrivacy[] = [
       ['Package identifier', 'com.welvora (Android)'],
       ['Account required', 'No — Welvora has no sign-up or sign-in'],
       ['Your health & journal data', 'Stored on your device only — not uploaded to MS Labs servers'],
-      ['Advertising', 'None in the current version — no ads or advertising SDKs'],
+      ['Advertising', 'Non-personalized ads only — no advertising identifiers used for tracking'],
       ['Analytics', 'Google Analytics for Firebase (Android), screen-usage only'],
     ],
     collected: [
@@ -273,20 +273,21 @@ export const privacyApps: AppPrivacy[] = [
       { name: 'Firebase Cloud Messaging', provider: 'Google LLC', purpose: 'Deliver optional general update broadcasts to users who allow notifications (Android)', data: 'Push registration token, topic subscription' },
       { name: 'SQLCipher (via op-sqlite)', provider: 'On-device', purpose: 'Encrypt the local database at rest', data: 'No data is sent; encryption key stays in OS secure storage on your device' },
       { name: 'react-native-notify-kit (local notifications)', provider: 'On-device', purpose: 'Schedule reminder alerts locally', data: 'Reminder title/description shown in the on-device notification' },
+      { name: 'Google Mobile Ads (AdMob)', provider: 'Google LLC', purpose: 'Serve non-personalized ads (banners and interstitials)', data: 'Device and advertising information, ad interactions' },
     ],
     advertising: [
-      { p: 'The current version of Welvora contains no advertising: there are no ads, no ad networks, no advertising identifiers collected for tracking, and no data is sold or shared for advertising or marketing profiles.' },
-      { p: 'If advertising is added to Welvora in a future version, this disclosure will be updated **before** that version is released. The updated disclosure will name the advertising service and describe the advertising identifier and device information it receives, whether ads are personalised, the consent and opt-out choices available, and the updated deletion instructions — and the app’s store privacy declarations will be updated to match in the same release. Your health records, journal entries, moods, habits and reminders will not be used for advertising targeting.' },
+      { p: 'Welvora now shows non-personalized ads only. Ads appear as banners and interstitials in browsing screens — never while you are viewing or editing a health record, journal entry, mood check-in, habit or reminder. No advertising identifier is used for tracking or marketing profiles, and your health records, journal entries, moods, habits and reminders are not used for advertising targeting.' },
+      { p: 'We do not sell personal information and we do not share your health, journal, habit or reminder content for advertising. If personalized advertising is added in a future version, this disclosure will be updated before that version is released, naming the ad service, the identifiers it receives, the consent and opt-out choices available, and the updated deletion instructions — and the app’s store privacy declarations will be updated to match in the same release.' },
     ],
     analytics: [
       { p: 'On Android, Welvora uses Google Analytics for Firebase to record screen views (which top-level screen you opened) and basic device/app information, so MS Labs can understand which features are used and fix problems. As noted above, the content you create — journal reflections, moods, habits, health records, key health information and reminders — is never sent to analytics.' },
       { p: 'Analytics data is processed by Google under Google’s privacy policy and retained according to the analytics retention settings configured for the project. Uninstalling Welvora stops all further collection from that installation.' },
     ],
     sharing: [
-      { p: 'We do not sell personal information, and we do not share the health, journal, habit or reminder content you create with third parties. The only information shared is the limited technical data sent to Google Firebase (analytics and, if you enable notifications, push delivery) as described above, plus disclosures required by law.' },
+      { p: 'We do not sell personal information, and we do not share the health, journal, habit or reminder content you create with third parties. The only information shared is the limited technical data sent to Google Firebase (analytics, and push delivery if you enable notifications) plus device and ad-interaction data sent to Google Mobile Ads when ads are served, as described above, plus disclosures required by law.' },
     ],
     retention: [
-      { p: 'Information you enter stays on your device until you delete it, clear the app’s storage or uninstall Welvora — there is no server-side copy held by MS Labs to expire. Analytics information held by Google is retained according to Google Analytics’ configured retention period and Google’s policies. If you turn notifications off, the app unsubscribes from the broadcast topic, although Google may retain delivery-related logs for a period under its own policies.' },
+      { p: 'Information you enter stays on your device until you delete it, clear the app’s storage or uninstall Welvora — there is no server-side copy held by MS Labs to expire. Analytics information held by Google is retained according to Google Analytics’ configured retention period and Google’s policies. Ad-related data held by Google is retained according to Google’s ad policies. If you turn notifications off, the app unsubscribes from the broadcast topic, although Google may retain delivery-related logs for a period under its own policies.' },
     ],
     deletion: [
       { p: 'Because Welvora has no account and stores your content only on your device, you control deletion directly:' },
@@ -300,6 +301,102 @@ export const privacyApps: AppPrivacy[] = [
     ],
     children: [
       { p: 'Welvora is a personal organization tool intended for adults. It is not directed at children under 13 (or the minimum age of consent in your jurisdiction, if higher), and we do not knowingly collect personal information from children through the app. Parents or guardians who believe a child has used Welvora may contact us and, where any data under our control is involved, we will delete it.' },
+    ],
+  },
+  {
+    slug: 'movio',
+    name: 'Movio',
+    packageId: 'com.movio',
+    platforms: ['Android', 'iOS'],
+    purpose: [
+      { p: 'Movio is a local video player and organizer by MS Labs. It helps you watch and manage the videos already on your device:' },
+      { ul: [
+        'browse and play videos from your device media store and folders you choose;',
+        'organize videos into custom folders and mark favorites;',
+        'resume playback where you left off;',
+        'set daily watch reminders and receive new-video alerts;',
+        'subscribe to Movio Premium for ad-free playback and advanced customization.',
+      ] },
+      { p: 'Movio works entirely offline for playback and library browsing. This disclosure supplements the [MS Labs Privacy Policy](/privacy/) with the practices specific to Movio. It describes the Android app (package `com.movio`). If an iOS version of Movio is released, this page will be updated to cover it.' },
+    ],
+    facts: [
+      ['Application', 'Movio — local video player & organizer'],
+      ['Publisher', 'MS Labs'],
+      ['Package identifier', 'com.movio (Android)'],
+      ['Account required', 'No — Movio has no sign-up or sign-in'],
+      ['Your video library', 'Read from your device locally — video filenames, paths, URIs, thumbnails and media metadata are never transmitted'],
+      ['Advertising', 'Non-personalized ads only (free tier; never during playback, never for Premium users)'],
+      ['Analytics & crash reporting', 'Google Firebase — only with your consent, on by default, no media content sent'],
+    ],
+    collected: [
+      { p: 'Movio does not ask you to register, and there is no account. With the exceptions listed under “Sent to servers”, everything below stays on your device and is not transmitted to MS Labs or to any third party.' },
+      { ul: [
+        '**Video library** — folder names, video titles, durations, file sizes, dimensions and dates, read locally from your device’s media store so you can browse and play your own videos. These details are never uploaded.',
+        '**Favorites** — the videos you mark as favorites, stored locally so they appear in the Favorites tab.',
+        '**Playback resume positions** — where you stopped watching each video, stored locally so you can resume later.',
+        '**Preferences** — folder view mode, sort order, subtitle delay and subtitle style, stored locally.',
+        '**Notification settings** — whether daily reminders and new-video alerts are enabled and their scheduled time, stored locally.',
+        '**Premium status** — whether you have an active subscription and when it expires, stored locally so premium features stay unlocked.',
+      ] },
+      { note: 'Movio is a media player, not a health or social app. It does not collect your name, email, contacts, precise location, messages, or any content from other apps. It does not access your camera or microphone.' },
+    ],
+    storedLocally: [
+      { p: 'Everything Movio knows about your library is kept only on your device, in local storage (React Native AsyncStorage) and the device media store — there is no Movio cloud account, sync service or MS Labs server holding your video list or playback history.' },
+      { ul: [
+        'Favorites, folder access, sort/view preferences, playback resume positions, privacy settings, notification settings and cached premium status are all written to local device storage only.',
+        'Android: the app does not participate in automatic backups, so your Movio library data is not uploaded to Google Drive or device backups through that mechanism.',
+      ] },
+      { p: 'Keeping your device secure still matters: anyone with access to your unlocked device may be able to see your video library and favorites in the app. Use a device screen lock and keep your operating system up to date.' },
+    ],
+    transmitted: [
+      { p: 'Movio’s own features make no requests to MS Labs servers, and your video list, favorites, resume positions and playback history are not sent anywhere. The following services receive limited information only:' },
+      { ul: [
+        '**Google Analytics for Firebase** — only if you keep “Privacy-safe analytics” enabled (on by default, toggled in Settings). Receives anonymous app events such as app open, video play/pause/seek, picture-in-picture entry and premium screen views. It never receives filenames, file paths, URIs, titles, thumbnails or any other media content.',
+        '**Firebase Crashlytics** — only if you keep crash reporting enabled (on by default, toggled in Settings). Receives crash reports and logged errors tagged with context such as “playback” or “subtitle settings”. It never receives your video files, filenames or personal media details.',
+        '**Firebase Remote Config** — receives feature-flag values (for example whether ads or premium promos are enabled) and basic device/app information Firebase collects automatically. No personal or media data is sent.',
+        '**Firebase Cloud Messaging / notifee** — only if you grant notification permission. Receives your device’s push registration token so Movio can send you daily watch reminders and new-video alerts. These are local or broadcast notifications; your video library is never put into them.',
+        '**Google Play Billing** — only if you subscribe to Movio Premium. Receives your subscription purchase details and product IDs to validate and restore your premium status, processed under Google Play’s own terms.',
+        '**Google Mobile Ads (AdMob)** — only in the free tier when ads are enabled. Receives device and advertising information needed to serve non-personalized ads (requestNonPersonalizedAdsOnly is set), such as device model and ad interactions. Ads are never shown during active video playback and never shown to Premium users.',
+      ] },
+      { p: 'Data sent to Google is transmitted over encrypted connections and processed under Google’s privacy policy.' },
+    ],
+    sdks: [
+      { name: 'Google Analytics for Firebase', provider: 'Google LLC', purpose: 'Anonymous usage events so MS Labs can understand which features are used and fix problems', data: 'App events (e.g. app_open, video_play), device/app information, Firebase app-instance identifier' },
+      { name: 'Firebase Crashlytics', provider: 'Google LLC', purpose: 'Crash and error reports to improve playback stability', data: 'Crash reports, context tags, device/app information' },
+      { name: 'Firebase Remote Config', provider: 'Google LLC', purpose: 'Remote feature flags (ads, premium promos, subtitle delay)', data: 'Device/app information, Firebase app-instance identifier' },
+      { name: 'Firebase Cloud Messaging', provider: 'Google LLC', purpose: 'Deliver daily reminders and new-video alerts to users who allow notifications', data: 'Push registration token, topic subscription' },
+      { name: 'Google Mobile Ads (AdMob)', provider: 'Google LLC', purpose: 'Serve non-personalized ads in the free tier', data: 'Device and advertising information, ad interactions' },
+      { name: 'Google Play Billing', provider: 'Google LLC', purpose: 'Process and restore Movio Premium subscriptions', data: 'Subscription purchase details and product IDs' },
+      { name: '@notifee/react-native', provider: 'Notifee', purpose: 'Schedule and display local notifications (reminders and new-video alerts)', data: 'Notification title/body shown on your device; push token via FCM' },
+      { name: '@react-native-async-storage/async-storage', provider: 'On-device', purpose: 'Persist preferences, favorites, resume positions and settings locally', data: 'No data is sent; stays on your device' },
+    ],
+    advertising: [
+      { p: 'The free tier of Movio shows non-personalized ads only: `requestNonPersonalizedAdsOnly` is enabled, so ads are not personalized to you and no advertising identifier is used for tracking or marketing profiles. Ads appear as banners inside library browsing screens only — never during active video playback and never for Premium users. Rewarded and interstitial ads may also be offered in the free tier under the same non-personalized settings.' },
+      { p: 'We do not sell personal information and we do not share your video library, favorites or playback history for advertising. If personalized advertising is added in a future version, this disclosure will be updated before that version is released, naming the ad service, the identifiers it receives, the consent and opt-out choices available, and the updated deletion instructions.' },
+    ],
+    analytics: [
+      { p: 'On Android and iOS, Movio can use Google Analytics for Firebase to record anonymous app events (such as app open, video play/pause/seek and premium screen views) so MS Labs can understand which features are used and fix problems. Analytics is gated behind the “Privacy-safe analytics” toggle in Settings and is on by default; turning it off stops all further analytics collection from that installation.' },
+      { p: 'Your video filenames, paths, URIs, titles, thumbnails, resume positions and favorites are never sent to analytics. Analytics data is processed by Google under Google’s privacy policy and retained according to the analytics retention settings configured for the project.' },
+    ],
+    sharing: [
+      { p: 'We do not sell personal information, and we do not share your video library, favorites, resume positions or playback history with third parties. The only information shared is the limited technical data sent to the Google Firebase and AdMob services described above (when you have consented to analytics or crash reporting, allowed notifications, viewed ads in the free tier, or subscribed to Premium), plus disclosures required by law.' },
+    ],
+    retention: [
+      { p: 'Information you create in Movio stays on your device until you delete it, clear the app’s storage, or uninstall Movio — there is no server-side copy held by MS Labs to expire. Analytics and crash information held by Google is retained according to Google’s configured retention periods and policies. If you disable notifications, the app stops scheduling reminders and alerts, although Google may retain delivery-related logs for a period under its own policies.' },
+    ],
+    deletion: [
+      { p: 'Because Movio has no account and stores your library data only on your device, you control deletion directly:' },
+      { ol: [
+        '**Remove individual items in the app** — unfavorite videos or remove folders from your library.',
+        '**Delete everything at once** — uninstall Movio, or on Android open Settings → Apps → Movio → Storage → Clear storage. This permanently removes the local database, preferences and preferences keyed to your device.',
+        '**Analytics & crash reporting** — turn off “Privacy-safe analytics” and “Crash reporting” in Settings, or uninstall the app to stop collection and invalidate the app-instance identifier.',
+        '**Notifications** — turn off notifications in device settings (or uninstall) to stop reminders and alerts and unsubscribe from broadcast topics.',
+        '**Premium** — cancel your subscription in Google Play; premium status is removed locally when it expires or the app is uninstalled.',
+      ] },
+      { p: `There is no Movio account and no server copy of your library data to delete. If you have questions about data held by Google, you can also contact Google through its privacy controls. For anything else, email [${email}](mailto:${email}).` },
+    ],
+    children: [
+      { p: 'Movio is a general-audience media player intended for adults. It is not directed at children under 13 (or the minimum age required in your jurisdiction, if higher), and we do not knowingly collect personal information from children through the app. Parents or guardians who believe a child has used Movio may contact us and, where any data under our control is involved, we will delete it.' },
     ],
   },
 ]
